@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Bermain Bersama — Kuis Tematik PPKn &amp; PJOK</title>
+  <meta
+    name="description"
+    content="Game kuis pilihan ganda Tematik SD (PPKn & PJOK) tentang materi bermain bersama dengan disiplin, sportif, dan kerja sama."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Latar langit & taman bermain -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <svg class="sun" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="34" fill="#FFD166" />
+      <circle cx="60" cy="60" r="46" fill="#FFD166" opacity="0.28" />
+    </svg>
+    <svg class="cloud cloud-1" viewBox="0 0 220 90">
+      <path d="M50 76h122c18 0 32-13 32-29 0-15-11-27-26-29-5-11-16-18-29-18-13 0-24 8-29 19-4-2-9-3-14-3-16 0-29 11-32 26-2 0-4-1-6-1-15 0-27 11-27 25 0 6 4 10 9 10z" fill="#FFFFFF" opacity="0.88" />
+    </svg>
+    <svg class="cloud cloud-2" viewBox="0 0 220 90">
+      <path d="M50 76h122c18 0 32-13 32-29 0-15-11-27-26-29-5-11-16-18-29-18-13 0-24 8-29 19-4-2-9-3-14-3-16 0-29 11-32 26-2 0-4-1-6-1-15 0-27 11-27 25 0 6 4 10 9 10z" fill="#FFFFFF" opacity="0.72" />
+    </svg>
+    <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0,120 C240,40 480,190 760,115 C1020,45 1260,145 1440,95 L1440,220 L0,220 Z" fill="#7CD96F" />
+      <path d="M0,165 C280,105 560,210 880,155 C1140,110 1300,175 1440,140 L1440,220 L0,220 Z" fill="#52C45A" />
+    </svg>
+  </div>
+
+  <!-- Kanvas efek konfeti -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Bilah atas -->
+  <header class="topbar">
+    <button type="button" id="btn-home-nav" class="brand-pill" aria-label="Kembali ke beranda">
+      <span class="brand-icon" aria-hidden="true">🎯</span>
+      <span class="brand-text">Bermain Bersama</span>
+    </button>
+    <div class="topbar-actions">
+      <button type="button" id="btn-study-open" class="icon-pill" title="Ringkasan materi">
+        <span aria-hidden="true">📘</span>
+        <span class="pill-label">Materi</span>
+      </button>
+      <button type="button" id="btn-sound" class="icon-pill" aria-pressed="true" title="Suara efek">
+        <span id="sound-icon" aria-hidden="true">🔊</span>
+        <span class="pill-label" id="sound-label">Suara</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== LAYAR UTAMA ==================== -->
+    <section id="screen-start" class="screen active" aria-labelledby="title-main">
+      <div class="card hero-card">
+        <div class="hero-badges">
+          <span class="tag tag-ppkn">PPKn</span>
+          <span class="tag tag-pjok">PJOK</span>
+          <span class="tag tag-neutral">Tematik SD</span>
+        </div>
+
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 280 120" class="scene-svg">
+            <!-- Lapangan mini -->
+            <ellipse cx="140" cy="106" rx="115" ry="11" fill="#D9F5D0" />
+            <!-- Anak kiri (Disiplin - peluit/topi) -->
+            <g transform="translate(52, 22)">
+              <circle cx="24" cy="26" r="18" fill="#FFD6B0" />
+              <path d="M6,24 C8,6 40,6 42,24 L36,20 L12,20 Z" fill="#0EA5E9" />
+              <circle cx="18" cy="27" r="2.6" fill="#1E293B" />
+              <circle cx="30" cy="27" r="2.6" fill="#1E293B" />
+              <path d="M18,34 Q24,40 30,34" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" />
+              <rect x="8" y="46" width="32" height="32" rx="12" fill="#0EA5E9" />
+              <rect x="14" y="74" width="8" height="12" rx="4" fill="#1E3A8A" />
+              <rect x="26" y="74" width="8" height="12" rx="4" fill="#1E3A8A" />
+            </g>
+            <!-- Anak tengah (Sportif - medali/bintang) -->
+            <g transform="translate(116, 12)">
+              <circle cx="24" cy="28" r="19" fill="#F2BE94" />
+              <path d="M5,26 C6,7 42,7 43,26 C35,16 14,16 5,26 Z" fill="#1E293B" />
+              <circle cx="18" cy="29" r="2.6" fill="#1E293B" />
+              <circle cx="30" cy="29" r="2.6" fill="#1E293B" />
+              <path d="M17,36 Q24,43 31,36" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" />
+              <rect x="7" y="49" width="34" height="34" rx="13" fill="#EF4444" />
+              <circle cx="24" cy="65" r="7" fill="#FFD166" />
+              <rect x="13" y="80" width="9" height="14" rx="4" fill="#334155" />
+              <rect x="26" y="80" width="9" height="14" rx="4" fill="#334155" />
+            </g>
+            <!-- Anak kanan (Kerja Sama) -->
+            <g transform="translate(180, 22)">
+              <circle cx="24" cy="26" r="18" fill="#FFD6B0" />
+              <path d="M6,24 C8,6 40,6 42,24 C34,15 14,15 6,24 Z" fill="#7C3AED" />
+              <circle cx="18" cy="27" r="2.6" fill="#1E293B" />
+              <circle cx="30" cy="27" r="2.6" fill="#1E293B" />
+              <path d="M18,34 Q24,40 30,34" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" />
+              <rect x="8" y="46" width="32" height="32" rx="12" fill="#10B981" />
+              <rect x="14" y="74" width="8" height="12" rx="4" fill="#065F46" />
+              <rect x="26" y="74" width="8" height="12" rx="4" fill="#065F46" />
+            </g>
+            <!-- Bola & Bintang kecil -->
+            <circle cx="140" cy="100" r="9" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" />
+            <polygon points="140,94 144,98 142,103 138,103 136,98" fill="#1E293B" />
+            <text x="34" y="28" font-size="16">⭐</text>
+            <text x="230" y="26" font-size="16">✨</text>
+            <text x="131" y="12" font-size="15">🏆</text>
+          </svg>
+        </div>
+
+        <h1 id="title-main" class="hero-title">Petualangan Bermain Bersama</h1>
+        <p class="hero-subtitle">
+          Asah pengetahuanmu tentang bermain bersama dengan
+          <strong class="txt-disiplin">Disiplin</strong>,
+          <strong class="txt-sportif">Sportif</strong>, dan
+          <strong class="txt-kerjasama">Kerja Sama</strong>!
+        </p>
+
+        <!-- Ringkasan 3 Nilai -->
+        <div class="value-strip">
+          <div class="value-chip chip-disiplin">
+            <span aria-hidden="true">⏰</span>
+            <span>Disiplin</span>
+          </div>
+          <div class="value-chip chip-sportif">
+            <span aria-hidden="true">🤝</span>
+            <span>Sportif</span>
+          </div>
+          <div class="value-chip chip-kerjasama">
+            <span aria-hidden="true">🧩</span>
+            <span>Kerja Sama</span>
+          </div>
+        </div>
+
+        <!-- Form Pengaturan Bermain -->
+        <div class="setup-grid">
+          <div class="setup-block">
+            <label for="player-name" class="setup-label">Nama Pemain</label>
+            <input
+              type="text"
+              id="player-name"
+              class="text-input"
+              maxlength="24"
+              placeholder="Contoh: Raka, Siti, Budi..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="setup-block">
+            <span class="setup-label">Pilih Mata Pelajaran</span>
+            <div class="segment-group" id="mode-group" role="radiogroup" aria-label="Pilih mata pelajaran">
+              <button type="button" class="seg-btn active" data-mode="all" role="radio" aria-checked="true">
+                🌟 Semua
+              </button>
+              <button type="button" class="seg-btn" data-mode="PPKn" role="radio" aria-checked="false">
+                🇮🇩 PPKn
+              </button>
+              <button type="button" class="seg-btn" data-mode="PJOK" role="radio" aria-checked="false">
+                ⚽ PJOK
+              </button>
+            </div>
+          </div>
+
+          <div class="setup-block">
+            <span class="setup-label">Jumlah Soal</span>
+            <div class="segment-group" id="count-group" role="radiogroup" aria-label="Pilih jumlah soal">
+              <button type="button" class="seg-btn active" data-count="10" role="radio" aria-checked="true">
+                10 Soal
+              </button>
+              <button type="button" class="seg-btn" data-count="15" role="radio" aria-checked="false">
+                15 Soal
+              </button>
+              <button type="button" class="seg-btn" data-count="20" role="radio" aria-checked="false">
+                20 Soal
+              </button>
+            </div>
+          </div>
+
+          <div class="setup-block">
+            <span class="setup-label">Mode Waktu</span>
+            <div class="segment-group" id="timer-group" role="radiogroup" aria-label="Pilih mode waktu">
+              <button type="button" class="seg-btn active" data-timer="on" role="radio" aria-checked="true">
+                ⏱️ 25 Detik
+              </button>
+              <button type="button" class="seg-btn" data-timer="off" role="radio" aria-checked="false">
+                🌿 Santai
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-start" class="btn btn-primary btn-xl">
+          🚀 Mulai Bermain!
+        </button>
+
+        <div class="highscore-bar" id="highscore-bar">
+          <span>🏆 Skor Tertinggi: <strong id="hs-score">0</strong></span>
+          <span>•</span>
+          <span>🔥 Streak Terbaik: <strong id="hs-streak">0</strong></span>
+          <span>•</span>
+          <span>🎮 Dimainkan: <strong id="hs-played">0</strong>x</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAYAR KUIS ==================== -->
+    <section id="screen-quiz" class="screen" aria-live="polite">
+      <div class="card quiz-card">
+        <!-- HUD Atas -->
+        <div class="quiz-hud">
+          <div class="hud-stat">
+            <span class="hud-label">Soal</span>
+            <span class="hud-value"><span id="q-current">1</span>/<span id="q-total">10</span></span>
+          </div>
+          <div class="hud-stat hud-score">
+            <span class="hud-label">Skor</span>
+            <span class="hud-value" id="hud-score">0</span>
+            <span id="score-pop" class="score-pop" aria-hidden="true"></span>
+          </div>
+          <div class="hud-stat hud-streak" id="streak-wrap">
+            <span class="hud-label">Streak</span>
+            <span class="hud-value">🔥 <span id="hud-streak">0</span></span>
+          </div>
+          <div class="hud-stat hud-timer" id="timer-wrap">
+            <span class="hud-label">Waktu</span>
+            <span class="hud-value" id="hud-timer">25</span>
+          </div>
+        </div>
+
+        <!-- Bar Kemajuan -->
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="timer-bar-track" id="timer-bar-wrap">
+          <div class="timer-bar-fill" id="timer-bar-fill"></div>
+        </div>
+
+        <!-- Badge Soal -->
+        <div class="question-meta">
+          <div class="meta-left">
+            <span id="q-subject" class="tag tag-ppkn">PPKn</span>
+            <span id="q-value" class="tag tag-disiplin">⏰ Disiplin</span>
+          </div>
+          <button type="button" id="btn-fifty" class="btn-lifeline" title="Hilangkan 2 pilihan yang salah">
+            💡 50:50 <span class="lifeline-badge" id="fifty-count">2</span>
+          </button>
+        </div>
+
+        <!-- Teks Soal -->
+        <div class="question-box">
+          <div class="question-emoji" id="q-icon" aria-hidden="true">🛝</div>
+          <h2 id="q-text" class="question-text">Memuat soal...</h2>
+        </div>
+
+        <!-- Pilihan Jawaban -->
+        <div id="options-grid" class="options-grid" role="group" aria-label="Pilihan jawaban">
+          <!-- Diisi lewat JS -->
+        </div>
+
+        <!-- Umpan Balik / Pembahasan -->
+        <div id="feedback-box" class="feedback-box hidden" role="status">
+          <div class="feedback-header">
+            <span id="feedback-emoji" class="feedback-emoji" aria-hidden="true">🎉</span>
+            <div>
+              <h3 id="feedback-title" class="feedback-title">Hebat! Jawabanmu Benar!</h3>
+              <p id="feedback-points" class="feedback-points"></p>
+            </div>
+          </div>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+          <p id="feedback-tip" class="feedback-tip"></p>
+          <button type="button" id="btn-next" class="btn btn-primary btn-next">
+            Soal Berikutnya →
+          </button>
+        </div>
+
+        <p class="keyboard-hint">
+          Tips: tekan tombol <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> atau <kbd>1</kbd>–<kbd>4</kbd> untuk menjawab, lalu <kbd>Enter</kbd> untuk lanjut.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== LAYAR HASIL ==================== -->
+    <section id="screen-result" class="screen" aria-labelledby="result-title">
+      <div class="card result-card">
+        <div class="print-only cert-header">
+          <h2>🏅 SERTIFIKAT APRESIASI BERMAIN BERSAMA 🏅</h2>
+          <p>Kuis Tematik PPKn &amp; PJOK — Disiplin, Sportif, dan Kerja Sama</p>
+        </div>
+
+        <div class="result-trophy" id="result-trophy" aria-hidden="true">🏆</div>
+        <div class="stars-row" id="stars-row" aria-label="Perolehan bintang">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+
+        <h2 id="result-title" class="result-title">Luar Biasa!</h2>
+        <p class="result-player">
+          Untuk <strong id="result-player-name">Sahabat Hebat</strong> — <span id="result-predicate">Juara Teladan Bermain Bersama</span>
+        </p>
+
+        <div class="result-summary">
+          <div class="summary-tile tile-gold">
+            <span class="tile-label">Skor Akhir</span>
+            <span class="tile-value" id="res-score">0</span>
+          </div>
+          <div class="summary-tile tile-green">
+            <span class="tile-label">Benar</span>
+            <span class="tile-value"><span id="res-correct">0</span>/<span id="res-total">10</span></span>
+          </div>
+          <div class="summary-tile tile-blue">
+            <span class="tile-label">Akurasi</span>
+            <span class="tile-value" id="res-accuracy">0%</span>
+          </div>
+          <div class="summary-tile tile-purple">
+            <span class="tile-label">Streak Maks</span>
+            <span class="tile-value">🔥 <span id="res-streak">0</span></span>
+          </div>
+        </div>
+
+        <div id="new-record-banner" class="record-banner hidden">
+          🎉 Rekor skor tertinggi baru berhasil kamu pecahkan!
+        </div>
+
+        <!-- Penguasaan Materi -->
+        <div class="mastery-grid">
+          <div class="mastery-panel">
+            <h3>Penguasaan Nilai Karakter</h3>
+            <div id="value-breakdown" class="breakdown-list"></div>
+          </div>
+          <div class="mastery-panel">
+            <h3>Penguasaan Mata Pelajaran</h3>
+            <div id="subject-breakdown" class="breakdown-list"></div>
+          </div>
+        </div>
+
+        <div class="print-only cert-footer">
+          <p id="cert-date"></p>
+          <p>Teruslah bermain bersama dengan disiplin, sportif, dan kerja sama!</p>
+        </div>
+
+        <div class="result-actions no-print">
+          <button type="button" id="btn-retry" class="btn btn-primary">
+            🔄 Main Lagi
+          </button>
+          <button type="button" id="btn-change" class="btn btn-secondary">
+            ⚙️ Ubah Pengaturan
+          </button>
+          <button type="button" id="btn-print" class="btn btn-outline">
+            🖨️ Cetak Sertifikat
+          </button>
+        </div>
+
+        <!-- Tinjau Jawaban -->
+        <div class="review-section no-print">
+          <div class="review-header">
+            <h3>📝 Pembahasan Jawaban</h3>
+            <div class="filter-pills" id="review-filters">
+              <button type="button" class="filter-pill active" data-filter="all">Semua</button>
+              <button type="button" class="filter-pill" data-filter="wrong">Perlu Belajar</button>
+              <button type="button" class="filter-pill" data-filter="correct">Benar</button>
+            </div>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Ringkasan Materi -->
+  <div id="study-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="study-title">
+    <div class="modal-backdrop" id="study-backdrop"></div>
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h2 id="study-title">📘 Belajar Cepat: Bermain Bersama</h2>
+        <button type="button" id="btn-study-close" class="close-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="study-cards">
+        <article class="study-item study-disiplin">
+          <h3>⏰ Disiplin</h3>
+          <p>Mematuhi aturan yang disepakati, antre giliran, datang tepat waktu, melakukan pemanasan, dan merapikan peralatan setelah selesai bermain.</p>
+        </article>
+        <article class="study-item study-sportif">
+          <h3>🤝 Sportif</h3>
+          <p>Bermain jujur tanpa curang, menghormati wasit dan lawan, tidak mengejek teman, menerima kekalahan dengan lapang dada, dan mengucapkan selamat kepada pemenang.</p>
+        </article>
+        <article class="study-item study-kerjasama">
+          <h3>🧩 Kerja Sama</h3>
+          <p>Kompak satu tim, berbagi tugas secara adil, saling membantu teman yang kesulitan, bermusyawarah dengan rukun, dan tidak bersikap egois.</p>
+        </article>
+      </div>
+      <div class="study-note">
+        <strong>Kaitan Mata Pelajaran:</strong>
+        <ul>
+          <li><strong>PPKn:</strong> Tata tertib bermain, kejujuran, hak &amp; kewajiban, musyawarah, dan persatuan (Sila ke-3 Pancasila).</li>
+          <li><strong>PJOK:</strong> Pemanasan, aba-aba wasit/peluit, keselamatan olahraga, dan kekompakan dalam permainan beregu.</li>
+        </ul>
+      </div>
+      <button type="button" id="btn-study-ok" class="btn btn-primary btn-block">Siap Bermain! 👍</button>
+    </div>
+  </div>
+
+  <footer class="footer no-print">
+    Game Kuis Tematik SD (PPKn &amp; PJOK) — Bermain Bersama dengan Disiplin, Sportif, dan Kerja Sama.
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
